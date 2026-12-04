@@ -43,3 +43,9 @@ Thumbs.db
 .claude/skills/remotion-upgrade/
 .claude/skills/media-use/audio/assets/sfx/*.mp3
 .pytest_cache/
+
+# --- local render toolchain (derived/generated) ---
+tools/package-lock.json
+
+# --- reference search scratch (never commit reference material) ---
+image-search/
