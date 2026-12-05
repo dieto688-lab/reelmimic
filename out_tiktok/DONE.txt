@@ -1,1 +1,0 @@
-frames=254 sheets=13 dur=507

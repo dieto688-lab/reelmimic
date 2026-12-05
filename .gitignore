@@ -49,3 +49,6 @@ tools/package-lock.json
 
 # --- reference search scratch (never commit reference material) ---
 image-search/
+
+# --- tiktok reference scratch (never commit reference material) ---
+out_tiktok/
