@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/reelmimic/reelmimic/tools/tiktok_ref.py", line 96, in <module>
+    main()
+  File "/home/runner/work/reelmimic/reelmimic/tools/tiktok_ref.py", line 54, in main
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(OUT / "video.mp4"),
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
