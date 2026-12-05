@@ -14,7 +14,7 @@ on:
       - "tools/tiktok_ref.py"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   analyze:
@@ -28,9 +28,24 @@ jobs:
       - name: Dependencias
         run: pip install faster-whisper pillow
       - name: Analizar video de referencia
+        id: an
+        continue-on-error: true
         env:
           REF_URL: ${{ inputs.url || 'https://www.tiktok.com/@amordeanimales1/video/7715620704808488214' }}
-        run: python tools/tiktok_ref.py "$REF_URL"
+        run: |
+          set -o pipefail
+          python tools/tiktok_ref.py "$REF_URL" 2>&1 | tee out_tiktok_run.log
+          mkdir -p out_tiktok
+          cp out_tiktok_run.log out_tiktok/
+      - name: Publicar salida en la rama (canal git)
+        if: always()
+        run: |
+          rm -rf out_tiktok/frames out_tiktok/video.mp4 out_tiktok/audio.wav
+          git config user.name "reelmimic-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A out_tiktok tools/tiktok_ref.py .github/workflows/tiktok_ref.yml
+          git commit -m "ci: salida de analisis tiktok-ref [skip ci]" || echo "nada que commitear"
+          git push origin HEAD:arena/f580a380-reelmimic
       - name: Artefactos (respaldo)
         if: always()
         uses: actions/upload-artifact@v4
