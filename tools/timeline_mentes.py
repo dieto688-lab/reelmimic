@@ -38,7 +38,7 @@ NARR = {
  "S3":"Tres: Newton, encerrado por una epidemia, conquistó la gravedad.",
  "S2":"Dos: Ramanujan: las fórmulas le llegaban en sueños. Murió a los treinta y dos, dejando miles de resultados.",
  "S1A":"Pero espera: el uno es Einstein: el tiempo pasa más lento si te mueves rápido, y tu GPS lo corrige a diario.",
- "S1B":"Y lo más loco: el médico que lo examinó se quedó con su cerebro sin permiso, guardado en frascos durante décadas.",
+ "S1B":"Y lo más loco: le robaron el cerebro después de morir. Un científico lo guardó en frascos durante décadas, sin permiso.",
 }
 
 # (id, clip, lead, tail, part)  — part: 'full' | 1 = first part of split clip | 2 = second part
@@ -118,7 +118,7 @@ eureka = round(S["S7"]["start"] + 0.28 + 2.10, 3)
 juicio = round(S["S5"]["start"] + 0.26 + 4.20, 3)
 espera = round(S["S1A"]["start"] + 0.10, 3)
 loco = round(S["S1B"]["start"] + 0.10, 3)
-cerebro = round(S["S1B"]["start"] + 0.32 + 3.40, 3)
+cerebro = round(S["S1B"]["speechEnd"] - 0.60, 3)
 loopU = round(S["S1B"]["end"] - 2.10, 3)
 sfx = [
   {"sfx":"whoosh","at":S["H"]["start"]+0.02,"vol":0.40},

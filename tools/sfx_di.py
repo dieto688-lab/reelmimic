@@ -5,7 +5,8 @@ import sys, os
 import numpy as np, wave, math
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/user/reelmimic/projects/datos-imposibles-mentes"
-OUT = os.path.join(ROOT, "assets/audio")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "assets/audio")
+os.makedirs(OUT, exist_ok=True)
 SR = 48000
 
 def save(name, x, vol=1.0):
