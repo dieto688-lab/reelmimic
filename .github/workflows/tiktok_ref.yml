@@ -26,7 +26,10 @@ jobs:
         with:
           python-version: "3.11"
       - name: Dependencias
-        run: pip install faster-whisper pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install faster-whisper pillow
       - name: Analizar video de referencia
         id: an
         continue-on-error: true
